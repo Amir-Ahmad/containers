@@ -1,22 +1,22 @@
-FROM registry.gitlab.com/gitlab-org/cli:v1.140.0@sha256:564fdf43551311f571a7d1b6262d2eeb26c4a6c17c8ae0ce2f5417a8d3bdfa57 AS glab
-FROM ghcr.io/getpaseo/paseo:0.22.1@sha256:e5ccaff8580d48eb53693537f503713ca0cbeb91bf294a301de4fe4c7e613d48 AS base
+FROM registry.gitlab.com/gitlab-org/cli:v1.141.0@sha256:81ed73eacd1fd9d95a5d2e2b259f915beed16a5e8d9d7a5e13f63976ec696578 AS glab
+FROM ghcr.io/getpaseo/paseo:0.22.4@sha256:08484d62f217e968f5e473b2cf0ba79f98ae95b0e3df036714e2dc813f1a81b6 AS base
 
 FROM base AS tools
 USER 1000:1000
 ARG TARGETARCH
-ARG GH_VERSION=2.105.0
-ARG KETCH_VERSION=0.21.1
+ARG GH_VERSION=2.108.0
+ARG KETCH_VERSION=0.22.1
 ARG MISE_VERSION=2026.12.15
 RUN set -eu; \
     case "$TARGETARCH" in \
       amd64) ketch_arch=x86_64; mise_arch=x64; \
         mise_sha=9dc994017cf6af3c8f73cd9ab06539bc76282561259d6b34af4577e36a08eaec; \
-        ketch_sha=d7e8c02ec8bc41b93060b73a7ced773d9f5921472f4faca8eba9985fc898ca48; \
-        gh_sha=79e7ab5db738c48777b696e374f8b428f0647debfb424f44d2f426370407fe2f ;; \
+        ketch_sha=8647e5818a98fbf7160958ccb14454359a5034994046046fc7266e07fc7620ff; \
+        gh_sha=09e70fd99387e52be0194131aafbac111d3404970ccc0a936f77654bba5f691e ;; \
       arm64) ketch_arch=arm64; mise_arch=arm64; \
         mise_sha=325f3dc74db7a37945af0468d0a37b08af5fa30f29c81b765c53e1d4e812488b; \
-        ketch_sha=a5b3bf2c654305f250e6b9b7447be15b294f4d2aed37d5df2c0f64894297d623; \
-        gh_sha=b1278c75107423d818f1937fd92cafc9e5e9b606631568f68d7fb816f5885a02 ;; \
+        ketch_sha=32c166fb2efdda5378312e5db151fd98f7e9603b7511b69d8cdb179c12db0ee1; \
+        gh_sha=46bb1b078dc84ce817b6a14dc1eeb3e1d7c7e6c16f61a84b73ed8a2f4466df02 ;; \
       *) exit 1 ;; \
     esac; \
     mkdir -p tools/bin; \
@@ -31,7 +31,7 @@ RUN set -eu; \
     echo "$mise_sha  mise.tar.gz" | sha256sum -c -; \
     tar -xzf mise.tar.gz -C tools --strip-components=1 mise/bin/mise
 
-RUN npm install --global --prefix /workspace/tools --no-audit --no-fund @earendil-works/pi-coding-agent@1.10.0
+RUN npm install --global --prefix /workspace/tools --no-audit --no-fund @earendil-works/pi-coding-agent@1.11.0
 
 FROM base
 # The upstream entrypoint only needs gosu when started as root.

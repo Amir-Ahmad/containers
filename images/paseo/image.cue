@@ -1,6 +1,6 @@
 package image
 
 image: paseo: {
-	version: "0.22.1-r2"
-	tags: ["0.22.1"]
+	version: "0.22.4-r1"
+	tags: ["0.22.4"]
 }
