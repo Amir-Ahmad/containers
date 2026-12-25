@@ -12,4 +12,4 @@ docker run --rm -p 127.0.0.1:6767:6767 \
   -v paseo-home:/home/paseo -v paseo-workspace:/workspace paseo:local
 ```
 
-For Kubernetes, make sure both mounts are writable by `1000:1000`. The image does not change volume ownership. No tool installation init containers, `/opt/tools` volume, or custom `PATH` are needed.
+For Kubernetes, make sure both mounts are writable by `1000:1000`. The image does not change volume ownership.

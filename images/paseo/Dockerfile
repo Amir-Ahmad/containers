@@ -37,6 +37,10 @@ FROM base
 # The upstream entrypoint only needs gosu when started as root.
 RUN apt-get purge -y gosu
 
+# Agents inherit PATH directly, but /etc/profile resets it for login shells.
+ENV PATH="/home/paseo/.local/share/mise/shims:${PATH}"
+RUN echo 'if [ "$(id -u)" = 1000 ]; then export PATH="/home/paseo/.local/share/mise/shims:$PATH"; fi' > /etc/profile.d/mise.sh
+
 COPY --from=tools --chown=0:0 /workspace/tools/ /usr/local/
 COPY --from=glab /usr/bin/glab /usr/local/bin/glab
 USER 1000:1000
