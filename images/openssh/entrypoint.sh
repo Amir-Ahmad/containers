@@ -25,7 +25,10 @@ home="/${SSH_USER_NAME}"
 
 addgroup "${SSH_USER_NAME}" --gid "${SSH_USER_GID}"
 
-adduser "${SSH_USER_NAME}" --gid "${SSH_USER_GID}" --uid "${SSH_USER_UID}" --disabled-password --home "${home}"
+# adduser --disabled-password locks the account, so sshd without PAM rejects key logins too.
+# Use '*' to disable password login without locking the account.
+useradd --gid "${SSH_USER_GID}" --uid "${SSH_USER_UID}" --password '*' \
+  --create-home --home-dir "${home}" --shell /bin/bash "${SSH_USER_NAME}"
 
 mkdir -p "${home}/.ssh"
 chmod 700 "${home}/.ssh"
