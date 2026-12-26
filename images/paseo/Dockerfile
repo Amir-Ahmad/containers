@@ -1,3 +1,4 @@
+FROM registry.k8s.io/kubectl:v1.38.0@sha256:7e9c684fa950b451d3e0a1a70f58ed5896873280819abdf83987bddbac65e9c5 AS kubectl
 FROM registry.gitlab.com/gitlab-org/cli:v1.141.0@sha256:81ed73eacd1fd9d95a5d2e2b259f915beed16a5e8d9d7a5e13f63976ec696578 AS glab
 FROM ghcr.io/getpaseo/paseo:0.22.4@sha256:08484d62f217e968f5e473b2cf0ba79f98ae95b0e3df036714e2dc813f1a81b6 AS base
 
@@ -43,6 +44,8 @@ RUN echo 'if [ "$(id -u)" = 1000 ]; then export PATH="/home/paseo/.local/share/m
 
 COPY --from=tools --chown=0:0 /workspace/tools/ /usr/local/
 COPY --from=glab /usr/bin/glab /usr/local/bin/glab
+COPY --from=kubectl /bin/kubectl /usr/local/bin/kubectl
 USER 1000:1000
 RUN test ! -w /usr/local/bin && test ! -w /usr/local/lib/node_modules \
-    && pi --version && ketch --version && glab --version && gh --version && mise --version
+    && pi --version && ketch --version && glab --version && gh --version && mise --version \
+    && kubectl version --client

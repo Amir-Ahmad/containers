@@ -1,6 +1,6 @@
 # Paseo
 
-Extends the upstream Paseo image with `pi`, `ketch`, `glab`, `gh`, and `mise` in `/usr/local/bin`. The daemon and tools run as `paseo` (UID/GID `1000:1000`).
+Extends the upstream Paseo image with `pi`, `ketch`, `glab`, `gh`, `mise`, and `kubectl` in `/usr/local/bin`. The daemon and tools run as `paseo` (UID/GID `1000:1000`).
 
 Build and run from the repository root:
 
